@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business AI Audit - Premium Edition</title>
+    <meta name="description" content="AI Business Audit tool for Uzbekistan market.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="split-layout">
+
+        <!-- Left Side: Visual Experience -->
+        <div class="visual-pane">
+            <div class="brand-header">
+                <div class="logo-mark"><i class="ri-flashlight-fill"></i></div>
+                <span>ApexAudit.ai</span>
+            </div>
+
+            <div class="visual-content">
+                <h1 class="hero-title">Biznesingiz Raqamlar<br>Tilida Gapiradi</h1>
+                <p class="hero-subtitle">Sun'iy intellekt yordamida marketing va moliyaviy barqarorligingizni
+                    tekshiring. 10 ta savol, aniq strategiya.</p>
+
+                <div class="stat-pill-container">
+                    <div class="stat-pill">
+                        <i class="ri-bar-chart-box-line"></i>
+                        <div>
+                            <span>KPI Growth</span>
+                            <strong>+127%</strong>
+                        </div>
+                    </div>
+                    <div class="stat-pill glass">
+                        <i class="ri-shield-check-line"></i>
+                        <div>
+                            <span>Risk Analysis</span>
+                            <strong>Detected</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="visual-footer">
+                <p class="contact-label">Murojaat uchun:</p>
+                <div class="contact-links">
+                    <a href="tel:+998907707806" class="contact-item">
+                        <i class="ri-phone-line"></i> +998 90 770 78 06
+                    </a>
+                    <a href="https://t.me/QayumovMuhammadqodirbek" target="_blank" class="contact-item">
+                        <i class="ri-telegram-line"></i> Telegram
+                    </a>
+                    <a href="https://instagram.com/engineer_of_depth" target="_blank" class="contact-item">
+                        <i class="ri-instagram-line"></i> Instagram
+                    </a>
+                </div>
+            </div>
+
+            <div class="abstract-blobs">
+                <div class="blob blob-1"></div>
+                <div class="blob blob-2"></div>
+                <div class="blob blob-3"></div>
+            </div>
+        </div>
+
+        <!-- Right Side: Interactive App -->
+        <div class="app-pane">
+            <main class="app-container">
+
+                <!-- Welcome / Persona Selection -->
+                <section id="welcome-screen" class="screen active">
+                    <div class="pane-header">
+                        <h2>Kimsiz?</h2>
+                        <p>Auditni boshlash uchun o'z roleingizni tanlang.</p>
+                    </div>
+
+                    <div class="persona-grid">
+                        <div class="persona-card" onclick="startAudit('owner')">
+                            <div class="icon-box"><i class="ri-building-4-line"></i></div>
+                            <h3>Biznes Egasi</h3>
+                            <p>Strategiya, Daromad, Jamoa</p>
+                            <i class="ri-arrow-right-line arrow-action"></i>
+                        </div>
+                        <div class="persona-card" onclick="startAudit('marketer')">
+                            <div class="icon-box"><i class="ri-advertisement-line"></i></div>
+                            <h3>Marketolog</h3>
+                            <p>Traffic, Konversiya, ROAS</p>
+                            <i class="ri-arrow-right-line arrow-action"></i>
+                        </div>
+                        <div class="persona-card" onclick="startAudit('startup')">
+                            <div class="icon-box"><i class="ri-rocket-line"></i></div>
+                            <h3>Startap</h3>
+                            <p>MVP, Investitsiya, Growth</p>
+                            <i class="ri-arrow-right-line arrow-action"></i>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quiz Screen -->
+                <section id="quiz-screen" class="screen">
+                    <div class="quiz-progress">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+
+                    <div class="quiz-header-mini">
+                        <button class="back-btn" onclick="restartApp()"><i class="ri-arrow-left-line"></i></button>
+                        <span class="step-badge">Savol <span id="current-step">1</span> / 10</span>
+                    </div>
+
+                    <div id="question-container" class="question-wrapper">
+                        <!-- Questions injected here -->
+                    </div>
+
+                    <div class="action-bar">
+                        <button id="next-btn" class="btn-primary" onclick="nextStep()" disabled>
+                            Davom etish <i class="ri-arrow-right-line"></i>
+                        </button>
+                    </div>
+                </section>
+
+                <!-- Loading Screen -->
+                <section id="loading-screen" class="screen">
+                    <div class="loader-content">
+                        <div class="scanner-line"></div>
+                        <div class="data-stream">
+                            <div class="data-row">Analyzing Data Parameters...</div>
+                            <div class="data-row">Calculating Funnel Metrics...</div>
+                            <div class="data-row">Generating AI Recommendations...</div>
+                        </div>
+                        <h2 class="blink-text">AI Tahlil qilmoqda...</h2>
+                    </div>
+                </section>
+
+                <!-- Result Screen -->
+                <section id="result-screen" class="screen">
+                    <div class="result-header">
+                        <h2>Audit Natijalari</h2>
+                        <button class="btn-ghost" onclick="restartApp()"><i class="ri-refresh-line"></i>
+                            Yangilash</button>
+                    </div>
+
+                    <div class="dashboard-scroll">
+                        <!-- Charts Area -->
+                        <div class="chart-container">
+                            <canvas id="mainChart"></canvas>
+                        </div>
+
+                        <!-- Key Metrics Grid -->
+                        <div class="metrics-grid" id="metrics-grid">
+                            <!-- Injected by JS -->
+                        </div>
+
+                        <!-- AI Insights -->
+                        <div class="insight-box">
+                            <div class="insight-header">
+                                <i class="ri-magic-line"></i>
+                                <h3>AI Xulosasi</h3>
+                            </div>
+                            <div id="ai-insight-text"></div>
+                        </div>
+
+                        <!-- Recommendations -->
+                        <div class="recommendations-list" id="rec-list">
+                            <!-- Injected by JS -->
+                        </div>
+                    </div>
+
+                    <div class="floating-save-btn">
+                        <button class="btn-primary full" onclick="window.print()">
+                            <i class="ri-file-download-line"></i> PDF Saqlash
+                        </button>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
